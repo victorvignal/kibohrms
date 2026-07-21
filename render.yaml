@@ -1,0 +1,35 @@
+# Render Blueprint — declares the hermes gateway as a managed web service.
+# Click "New +" → "Blueprint" in Render dashboard and point at this repo.
+#
+# Free tier notes:
+#   - Web services spin down after 15 min of no HTTP traffic.
+#   - Telegram gateway does NOT serve HTTP (long-poll only), so Render
+#     will keep killing it.
+#   - WORKAROUND: we add a tiny HTTP /healthz endpoint on port 8080 via
+#     the gateway (or a sidecar) so Render's health check keeps us alive.
+#   - If your gateway DOES expose /healthz, set healthCheckPath below.
+#   - Otherwise, consider Render's "Background Worker" service type —
+#     no spin-down, but no public URL either. Free workers exist too.
+
+services:
+  - type: web
+    name: hermes-gateway
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false   # sensitive — set in dashboard, not committed
+      - key: TELEGRAM_HOME_CHANNEL
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: TELEGRAM_ALLOW_FROM
+        sync: false
+      - key: HERMES_MODEL
+        value: openrouter/auto

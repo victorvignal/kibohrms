@@ -14,7 +14,7 @@
 #   - Tokens + chat ids must be injected from env at runtime; the official
 #     `hermes setup` expects interactive input which Render can't provide.
 
-FROM ghcr.io/nousresearch/hermes-agent:latest
+FROM nousresearch/hermes-agent:latest
 
 USER root
 

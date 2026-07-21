@@ -27,9 +27,9 @@ services:
         sync: false   # sensitive — set in dashboard, not committed
       - key: TELEGRAM_HOME_CHANNEL
         sync: false
-      - key: OPENROUTER_API_KEY
+      - key: MINIMAX_AUTH_JSON
         sync: false
       - key: TELEGRAM_ALLOW_FROM
         sync: false
       - key: HERMES_MODEL
-        value: openrouter/auto
+        value: MiniMax-M3
